@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>aiylaa — Jangan Cemburu Lagi ya ♡</title>
+  <meta name="description" content="Situs kawaii bernuansa Jepang untuk menenangkan hati dan menghapus cemburu, oleh aiylaa." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+:root{
+  --bg:#f7fbff;
+  --ink:#273143;
+  --sub:#5b6b83;
+  --pink:#ff8fc7;
+  --pink-2:#ffd3e9;
+  --blue:#96c8ff;
+  --glass:rgba(255,255,255,.6);
+  --shadow:0 10px 30px rgba(40,60,90,.12);
+  --radius:22px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:'Poppins', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  overflow-x:hidden;
+}
+
+.bg-grid{
+  position:fixed; inset:0; pointer-events:none; opacity:.35;
+  background-image:
+    radial-gradient(circle at 20px 20px, var(--pink-2) 2px, transparent 2px),
+    radial-gradient(circle at 60px 60px, #e4f1ff 2px, transparent 2px);
+  background-size:80px 80px;
+}
+
+.site-header{
+  position:sticky; top:0; z-index:10; backdrop-filter:saturate(1.2) blur(8px);
+  background:linear-gradient(180deg, rgba(255,255,255,.8), rgba(255,255,255,.4));
+  border-bottom:1px solid #e9f0ff;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:12px clamp(16px, 3vw, 32px);
+}
+.brand{display:flex; align-items:center; gap:10px}
+.logo{font-size:24px}
+.title{
+  font-family:'Kosugi Maru', 'Poppins', sans-serif;
+  letter-spacing:.5px; margin:0; font-weight:700; font-size:22px;
+}
+.nav{display:flex; gap:8px}
+.nav-btn{
+  border:1px solid #dbe7ff; background:#fff; padding:8px 12px; border-radius:999px;
+  cursor:pointer; transition:.2s; font-weight:600;
+}
+.nav-btn:hover{transform:translateY(-1px); box-shadow:var(--shadow)}
+
+.section{
+  padding: clamp(28px, 4vw, 56px) clamp(16px, 4vw, 48px);
+  display:none;
+}
+.section.visible{display:block; animation:fadeIn .5s}
+.section-title{
+  font-size:clamp(20px, 3vw, 28px); margin:0 0 18px; font-weight:700;
+}
+
+.hero-card{
+  display:grid; grid-template-columns:1.2fr .8fr; gap:24px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.glass{
+  background:var(--glass);
+  border:1px solid #e9f0ff; backdrop-filter: blur(12px) saturate(1.1);
+}
+.hero-left{padding:24px}
+.hero-right{padding:24px; display:flex; flex-direction:column; align-items:center; justify-content:center}
+.hero-title{margin:8px 0 8px; font-size:clamp(22px, 4vw, 34px)}
+.hero-sub{color:var(--sub); margin:0 0 16px}
+.accent{background:linear-gradient(90deg, var(--pink), var(--blue)); -webkit-background-clip:text; color:transparent; font-weight:700}
+
+.cta-row{display:flex; gap:10px; flex-wrap:wrap; margin:10px 0 12px}
+.btn{
+  border:0; border-radius:16px; padding:12px 16px; cursor:pointer; font-weight:700;
+  box-shadow:var(--shadow); transition:transform .15s;
+}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:linear-gradient(90deg, var(--pink), var(--blue)); color:#fff}
+.btn.secondary{background:#fff; color:#333; border:2px solid var(--pink)}
+.btn.ghost{background:transparent; border:2px dashed #bcd7ff; color:#446}
+.btn-row-center{display:flex; justify-content:center; margin-top:12px}
+
+.typewriter{
+  min-height:48px; border-left:4px solid var(--pink); padding:10px 12px; border-radius:12px;
+  background:#ffffffb3; margin:12px 0 2px; font-weight:600;
+}
+
+.meter-wrap{margin-top:8px}
+.meter-label{font-size:12px; color:#5e6c86}
+.meter{
+  height:14px; border-radius:999px; background:#eef5ff; overflow:hidden; border:1px solid #dbe7ff;
+}
+#meter-fill{
+  height:100%; width:80%; background:linear-gradient(90deg, #ff9ccc, #a7d3ff);
+  transition:width .8s ease-in-out;
+}
+
+.neko{width:min(100%, 260px); filter:drop-shadow(0 8px 20px rgba(255,143,199,.3))}
+.neko-caption{margin-top:8px; color:#7b88a3; font-size:14px}
+
+.cards{
+  display:grid; gap:14px; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr));
+}
+.card{
+  padding:16px; border-radius:18px; background:#fff; border:1px solid #f3e6f2;
+  box-shadow:var(--shadow);
+}
+.card h4{margin:0 0 8px}
+.card p{margin:0; color:#60708a}
+
+.reason-list{
+  margin:0 0 16px 18px; padding:0; line-height:1.7;
+}
+.reason-list li{margin:6px 0}
+
+.quiz{padding:16px; border-radius:18px}
+.quiz-title{margin:4px 0 6px}
+.quiz-desc{margin:0 0 10px; color:#60708a}
+.quiz-display{
+  padding:12px; border:1px dashed #ffd3e9; border-radius:12px; background:#fff; font-weight:700; letter-spacing:2px;
+}
+.quiz-answer{margin:8px 0 0; font-weight:700; color:#ff4d9c}
+
+.site-footer{
+  text-align:center; padding:24px 12px; color:#7b88a3;
+}
+
+#sakura-container{
+  position:fixed; inset:0; pointer-events:none; overflow:hidden;
+}
+.petal{
+  position:absolute; width:12px; height:18px;
+  background:radial-gradient(ellipse at 30% 30%, #fff 15%, #ffd0e6 60%, #ff9bc9 100%);
+  border-radius:60% 40% 60% 40%;
+  box-shadow:0 2px 6px rgba(255, 86, 160,.25);
+  opacity:.9; transform:rotate(0deg);
+  animation: fall linear forwards, sway ease-in-out infinite;
+}
+@keyframes fall{
+  to{ transform:translateY(110vh) rotate(360deg); opacity:.95; }
+}
+@keyframes sway{
+  0%,100%{ margin-left:0 }
+  50%{ margin-left:20px }
+}
+
+@keyframes fadeIn{ from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none} }
+
+@media (max-width: 900px){
+  .hero-card{grid-template-columns:1fr}
+  .hero-right{order:-1}
+}
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div id="sakura-container" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="logo">🩵</span>
+      <h1 class="title">aiylaa</h1>
+    </div>
+    <nav class="nav">
+      <button class="nav-btn" data-target="#home">Home</button>
+      <button class="nav-btn" data-target="#affirm">Affirmasi</button>
+      <button class="nav-btn" data-target="#reasons">Alasan</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="section visible">
+      <div class="hero-card glass">
+        <div class="hero-left">
+          <h2 class="hero-title">Jangan cemburu lagi ya, sayang~</h2>
+          <p class="hero-sub">Aku selalu <span class="accent">pilih kamu</span>. Yuk, peluk dulu—biar hati hangat lagi. (づ｡◕‿‿◕｡)づ</p>
+          <div class="cta-row">
+            <button id="btn-start" class="btn primary">Aku Percaya Kamu 💖</button>
+            <button id="btn-breathe" class="btn ghost">Tarik napas bareng 4–4–4</button>
+          </div>
+          <div id="typewriter" class="typewriter" aria-live="polite"></div>
+          <div class="meter-wrap" aria-label="Jealousy meter">
+            <span class="meter-label">Rasa cemburu</span>
+            <div class="meter">
+              <div id="meter-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <svg class="neko" viewBox="0 0 200 200" role="img" aria-label="Kucing kawaii tersenyum">
+            <defs>
+              <radialGradient id="catGrad" cx="50%" cy="50%" r="60%">
+                <stop offset="0%" stop-color="#fff"/>
+                <stop offset="100%" stop-color="#ffe9f5"/>
+              </radialGradient>
+            </defs>
+            <circle cx="100" cy="100" r="78" fill="url(#catGrad)" stroke="#ffb3d6" stroke-width="3"/>
+            <path d="M50,58 L80,30 L75,65" fill="#ffe1ef" stroke="#ffb3d6" stroke-width="3"/>
+            <path d="M150,58 L120,30 L125,65" fill="#ffe1ef" stroke="#ffb3d6" stroke-width="3"/>
+            <circle cx="75" cy="95" r="7" fill="#333"/>
+            <circle cx="125" cy="95" r="7" fill="#333"/>
+            <path d="M85,120 Q100,132 115,120" fill="none" stroke="#ff6da8" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="60" cy="112" r="6" fill="#ffc6de"/>
+            <circle cx="140" cy="112" r="6" fill="#ffc6de"/>
+            <path d="M65,150 Q100,165 135,150" fill="none" stroke="#ffb3d6" stroke-width="4"/>
+          </svg>
+          <p class="neko-caption">Kucingnya bilang: “Kamu satu-satunya, meong~”</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="affirm" class="section">
+      <h3 class="section-title">Affirmasi Manis</h3>
+      <div class="cards">
+        <article class="card"><h4>Selalu Jujur</h4><p>Aku transparan sama kamu. Nggak ada yang disembunyiin.</p></article>
+        <article class="card"><h4>Kamu Prioritasku</h4><p>Agenda harian: 1) Kamu. 2) Kamu. 3) Kamu lagi.</p></article>
+        <article class="card"><h4>Tim yang Sama</h4><p>Kita pasangan, bukan lawan. Semua diselesaikan berdua.</p></article>
+        <article class="card"><h4>Peluk Dulu</h4><p>Kalau hatimu berisik, izinkan aku tenangkan.</p></article>
+      </div>
+      <div class="btn-row-center">
+        <button id="btn-shower" class="btn secondary">Hujan Cinta 💞</button>
+      </div>
+    </section>
+
+    <section id="reasons" class="section">
+      <h3 class="section-title">Kenapa Nggak Perlu Cemburu?</h3>
+      <ul class="reason-list">
+        <li>Kepercayaan bikin hubungan kita tumbuh seperti sakura di musim semi.</li>
+        <li>Kita saling cerita—no drama, no asumsi.</li>
+        <li>Rasa sayangku konsisten, bukan musiman.</li>
+        <li>Kamu unik. Nggak ada duanya. Titik.</li>
+      </ul>
+
+      <div class="quiz glass">
+        <h4 class="quiz-title">Mini Game: Tebak Kata</h4>
+        <p class="quiz-desc">Aku mulai hurufnya. Tebak kata yang paling sering aku ucap buat kamu.</p>
+        <div class="quiz-display"><span id="quiz-letters">S • A • Y • A • N • G • • K • A • M • U</span></div>
+        <button id="btn-reveal" class="btn primary">Tampilkan Jawaban</button>
+        <p id="quiz-answer" class="quiz-answer" hidden>“Aku SAYANG KAMU.” (dan selalu begitu) ♡</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><p>Made with ♡ oleh <strong>aiylaa</strong> — Tema Jepang & kawaii.</p></footer>
+
+<script>
+// Smooth nav
+document.querySelectorAll('.nav-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const target = document.querySelector(btn.dataset.target);
+    document.querySelectorAll('.section').forEach(s=>s.classList.remove('visible'));
+    target.classList.add('visible');
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+});
+
+// Sakura generator
+const sakuraContainer = document.getElementById('sakura-container');
+function spawnPetal(){
+  const petal = document.createElement('div');
+  petal.className = 'petal';
+  const startX = Math.random() * window.innerWidth;
+  const duration = 6 + Math.random()*6;
+  const delay = Math.random()*-5;
+  petal.style.left = startX + 'px';
+  petal.style.top = '-30px';
+  petal.style.animationDuration = `${duration}s, ${2+Math.random()*2}s`;
+  petal.style.animationDelay = `${delay}s, 0s`;
+  petal.style.opacity = 0.75 + Math.random()*0.25;
+  sakuraContainer.appendChild(petal);
+  setTimeout(()=>petal.remove(), (duration+1)*1000);
+}
+setInterval(spawnPetal, 220);
+
+// Typewriter
+const typewriter = document.getElementById('typewriter');
+const messages = [
+  "Aku milih kamu. Setiap hari. Setiap waktu. ♡",
+  "Kalau kamu gelisah, bilang ya. Biar aku peluk lebih lama.",
+  "Kejujuran dan kepercayaan: duo andalan kita.",
+  "Cemburu itu wajar, tapi jangan biar dia ambil alih hati kamu."
+];
+let msgIndex = 0;
+function typeText(text){
+  typewriter.textContent = "";
+  let i = 0;
+  const t = setInterval(()=>{
+    typewriter.textContent += text[i];
+    i++;
+    if(i>=text.length){ clearInterval(t); }
+  }, 24);
+}
+
+// Jealousy meter
+const meter = document.getElementById('meter-fill');
+function setMeter(pct){
+  meter.style.width = Math.max(0, Math.min(100, pct)) + '%';
+}
+
+// CTA buttons
+document.getElementById('btn-start').addEventListener('click', ()=>{
+  typeText(messages[msgIndex]);
+  msgIndex = (msgIndex+1) % messages.length;
+  const current = parseFloat(meter.style.width) || 80;
+  setMeter(current - 20);
+  burstHearts();
+});
+document.getElementById('btn-breathe').addEventListener('click', async ()=>{ await breatheGuide(); });
+document.getElementById('btn-shower').addEventListener('click', ()=>{
+  for(let i=0;i<30;i++){ setTimeout(spawnPetal, i*40); }
+  sweetToast("Kamu dicintai dan dihargai. Selalu.");
+});
+document.getElementById('btn-reveal').addEventListener('click', ()=>{
+  document.getElementById('quiz-answer').hidden = false;
+  burstHearts();
+  setMeter(10);
+});
+
+// Toast
+function sweetToast(text){
+  const div = document.createElement('div');
+  div.textContent = text;
+  Object.assign(div.style, {
+    position:'fixed', bottom:'20px', left:'50%', transform:'translateX(-50%)',
+    background:'#fff', border:'1px solid #ffd3e9', padding:'10px 14px',
+    borderRadius:'14px', boxShadow:'0 10px 24px rgba(255, 77, 156,.25)',
+    zIndex:99, fontWeight:'700'
+  });
+  document.body.appendChild(div);
+  setTimeout(()=>
+```
